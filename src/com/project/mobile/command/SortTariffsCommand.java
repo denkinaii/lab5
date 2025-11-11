@@ -1,10 +1,25 @@
 package com.project.mobile.command;
 
+import com.project.mobile.service.MobileCompany;
+
 public class SortTariffsCommand implements Command {
+
+    private final MobileCompany company;
+
+    public SortTariffsCommand(MobileCompany company) {
+        this.company = company;
+    }
 
     @Override
     public void execute() {
-        System.out.println(">>> Виконується команда 'Сортувати тарифи'... (поки не реалізовано)");
+        if (company.getTariffs().isEmpty()) {
+            System.out.println("Нема чого сортувати. Список порожній.");
+            return;
+        }
+
+        company.sortTariffsByFee();
+        System.out.println("Тарифи відсортовано за зростанням абонплати.");
+        new ShowTariffListCommand(company).execute();
     }
 
     @Override
