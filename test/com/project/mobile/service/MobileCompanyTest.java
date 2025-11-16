@@ -1,4 +1,4 @@
-package com.project.mobile.service; // Пакет має бути той самий!
+package com.project.mobile.service;
 
 import com.project.mobile.model.AbstractTariff;
 import com.project.mobile.model.BasicTariff;
@@ -48,14 +48,14 @@ class MobileCompanyTest {
 
     @Test
     void testFindTariffsByFeeRange() {
-        company.addTariff(new BasicTariff("A (100)", 100, 10, 0, 0, 0)); // Входить
-        company.addTariff(new BasicTariff("B (150)", 150, 10, 0, 0, 0)); // Входить
-        company.addTariff(new BasicTariff("C (200)", 200, 10, 0, 0, 0)); // Не входить (межа)
+        company.addTariff(new BasicTariff("A (100)", 100, 10, 0, 0, 0));
+        company.addTariff(new BasicTariff("B (150)", 150, 10, 0, 0, 0));
+        company.addTariff(new BasicTariff("C (200)", 200, 10, 0, 0, 0));
 
-        // 2. Act (Дія)
+
         List<AbstractTariff> found = company.findTariffsByFeeRange(100, 199.9);
 
-        // 3. Assert (Перевірка)
+
         assertEquals(2, found.size(), "Має знайти 2 тарифи");
         assertEquals("A (100)", found.get(0).getName());
         assertEquals("B (150)", found.get(1).getName());
@@ -63,18 +63,10 @@ class MobileCompanyTest {
 
     @Test
     void testGetTariffsAndSetTariffs() {
-        // Перевіряємо, що getTariffs повертає порожній список
         assertTrue(company.getTariffs().isEmpty(), "Список має бути порожнім");
-
-        // Створюємо новий список і "заливаємо" його через setTariffs
         List<AbstractTariff> newList = new ArrayList<>();
-
-        // ВИПРАВЛЕНО ТУТ: .add з маленької літери
         newList.add(new BasicTariff("Новий", 50, 5, 0, 0, 0));
-
         company.setTariffs(newList);
-
-        // Перевіряємо, що getTariffs повернув не порожній список
         assertEquals(1, company.getTariffs().size(), "Тепер у списку 1 тариф");
     }
 }

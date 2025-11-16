@@ -1,6 +1,5 @@
 package com.project.mobile.app;
 
-// ... (всі твої імпорти)
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.project.mobile.command.*;
@@ -13,13 +12,11 @@ import java.util.LinkedHashMap;
 public class Menu {
 
     private static final Logger logger = LogManager.getLogger(Menu.class);
-    // ... (решта полів)
     private final Map<String, Command> commands;
     private final Scanner scanner;
     private final MobileCompany company;
     private final TariffFileManager fileManager;
 
-    // ... (конструктор і registerCommands() не змінились)
     public Menu(MobileCompany company, TariffFileManager fileManager) {
         this.scanner = new Scanner(System.in);
         this.commands = new LinkedHashMap<>();
@@ -64,17 +61,15 @@ public class Menu {
                 default:
                     Command command = commands.get(input);
                     if (command != null) {
-                        // --- ВИПРАВЛЕНО ТУТ ---
                         logger.info("Виконується команда: {}", command.getClass().getSimpleName());
                         try {
                             command.execute();
                         } catch (Exception e) {
-                            System.out.println("❌ Сталася критична помилка: " + e.getMessage());
-                            // --- І ВИПРАВЛЕНО ТУТ ---
+                            System.out.println("Сталася критична помилка: " + e.getMessage());
+
                             logger.error("Критична помилка під час виконання команди: {}", input, e);
                         }
                     } else {
-                        // --- І ВИПРАВЛЕНО ТУТ ---
                         logger.warn("Введено невідому команду: '{}'", input);
                         System.out.println("Помилка: невідома команда '" + input + "'.");
                     }
@@ -84,7 +79,6 @@ public class Menu {
         scanner.close();
     }
 
-    // ... (printHelp() не змінився)
     private void printHelp() {
         System.out.println("\n--- Доступні команди ---");
         for (Map.Entry<String, Command> entry : commands.entrySet()) {
