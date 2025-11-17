@@ -1,6 +1,6 @@
 package com.project.mobile.command;
 
-// ... (імпорти)
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import com.project.mobile.model.AbstractTariff;
@@ -21,7 +21,6 @@ public class AddTariffCommand implements Command {
     public void execute() {
         logger.debug("Початок виконання AddTariffCommand.");
         System.out.println("--- Додавання нового (базового) тарифу ---");
-        // ... (код збору даних)
         String name = InputUtil.readString("Введіть назву:");
         double fee = InputUtil.readDouble("Введіть абонплату (грн):");
         int clients = InputUtil.readInt("Введіть к-сть клієнтів:");
@@ -32,9 +31,8 @@ public class AddTariffCommand implements Command {
         AbstractTariff tariff = new BasicTariff(name, fee, clients, minutes, data, sms);
         this.company.addTariff(tariff);
 
-        // --- ВИПРАВЛЕНО ТУТ ---
         logger.info("Новий тариф '{}' (абонплата: {}) успішно створено.", name, fee);
-        System.out.println("✅ Тариф '" + name + "' успішно додано!");
+        System.out.println("Тариф '" + name + "' успішно додано!");
     }
 
     @Override
