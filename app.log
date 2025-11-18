@@ -1,0 +1,9 @@
+13:22:46.013 [main] INFO  com.project.mobile.app.Menu - Меню успішно створено та ініціалізовано.
+13:22:46.014 [main] INFO  com.project.mobile.app.Menu - --- Менеджер тарифів мобільної компанії запущено ---
+13:22:57.933 [main] INFO  com.project.mobile.app.Menu - Виконується команда: ShowTariffListCommand
+13:23:17.495 [main] INFO  com.project.mobile.app.Menu - Виконується команда: SortTariffsCommand
+13:23:30.891 [main] INFO  com.project.mobile.app.Menu - Виконується команда: SaveToFileCommand
+13:23:30.898 [main] INFO  com.project.mobile.util.TariffFileManager - Список тарифів (3) шт. успішно збережено у файл tariffs.dat
+13:23:39.020 [main] INFO  com.project.mobile.app.Menu - Виконується команда: LoadFromFileCommand
+13:23:39.033 [main] INFO  com.project.mobile.util.TariffFileManager - Список тарифів (3) шт. успішно завантажено з файлу tariffs.dat
+13:23:45.896 [main] INFO  com.project.mobile.app.Menu - Виконується команда: FindTariffCommand
